@@ -96,15 +96,24 @@ def remove_timeline_item(schedule_list):
     remove_num = int(input())
     i = 0
 
-    if remove_num < 0:  # check for a negative number
+    if remove_num < 1:  # check for a negative number
         print("Number cannot be negative")
         return
     if remove_num > len(schedule_list):  # chose a number greater than the number of the list
         print("Number is not in the list")
         return
 
-    schedule_list.pop(remove_num)
+    schedule_list.pop(remove_num-1) # remove the item at the specified index
     i += 1
 
 
-
+if __name__ == "__main__":
+    schedule = []
+    add_timeline_item(schedule)
+    view_timeline(schedule)
+    add_timeline_item(schedule)
+    view_timeline(schedule)
+    add_timeline_item(schedule)
+    view_timeline(schedule)
+    remove_timeline_item(schedule)
+    view_timeline(schedule)
