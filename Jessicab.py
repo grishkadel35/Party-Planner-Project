@@ -1,10 +1,9 @@
 # Party Planner Project - 2N
 # Jessica Barrera Saguay
-# Functions: get_guest_count & calculate_pizzas(guest_count)
+# Functions: get_guest_count, calculate_pizzas(guest_count), add_timeline_item(schedule_list), view_timeline(schedule_list), remove_timeline_item(schedule_list)
 import math
 
 # Jessica Barrera Saguay
-
 def get_guest_count():
     """ 
     Handles user input and basic validation to ensure the party size is a valid, positive integer.
@@ -48,8 +47,64 @@ def calculate_pizzas(guest_count):
 
     return pizza_count
 
-   
+#  Project 2 new functions 
+# Jessica Barrera Saguay
+def add_timeline_item(schedule_list):
+    """Prompt the user for activity details and add a new item to the timeline.
 
+    Args:
+        schedule_list (list[dict]): The list of scheduled timeline items to update.
+    """
+    print("Enter the time for the activity")
+    time_of_activity = input().strip()
+
+    print("Enter the activity description")
+    activity_description = input().strip()
+
+    print("Enter the assigned person for this activity")
+    assigned_person = input().strip()
+
+    item = {
+        "time": time_of_activity,
+        "activity": activity_description,
+        "assigned_to": assigned_person,
+    }
+    schedule_list.append(item)
+    print(f"Added '{activity_description}' at {time_of_activity}.")
+
+# Jessica Barrera Saguay
+def view_timeline(schedule_list):
+    """Display all planned events in the timeline as a numbered list.
+
+    Args:
+        schedule_list (list[dict]): The list of scheduled timeline items to display.
+    """
+    i = 0
+    print("All planned events:\n")
+    while i < len(schedule_list):
+        print(f"{i + 1}. {schedule_list[i]}")
+        i += 1
+
+# Jessica Barrera Saguay
+def remove_timeline_item(schedule_list):
+    """Prompt the user for an item number and remove that item from the timeline.
+
+    Args:
+        schedule_list (list[dict]): The list of scheduled timeline items to update.
+    """   
+    print("Choose an item number to delete")
+    remove_num = int(input())
+    i = 0
+
+    if remove_num < 0:  # check for a negative number
+        print("Number cannot be negative")
+        return
+    if remove_num > len(schedule_list):  # chose a number greater than the number of the list
+        print("Number is not in the list")
+        return
+
+    schedule_list.pop(remove_num)
+    i += 1
 
 
 
